@@ -3,8 +3,8 @@
 <PageTitle>PET (Pharmaceutical Examination Timer)</PageTitle>
 
 <div class="page">
-    <div class="sidebar">
-        <NavMenu />
+    <div class="sidebar" style="@ShortMenuCssClass">
+        <NavMenu ShowShortMenu="ToggleShortMenu" />
     </div>
 
     <main>
@@ -17,3 +17,15 @@
         </article>
     </main>
 </div>
+
+@code {
+    //local bool for if sohrt menu is active
+    private bool _shortMenuActive { get; set; }
+    private string? ShortMenuCssClass => _shortMenuActive ? "width: 80px;" : null;
+
+    //handle for short menu toggle evnt callback
+    protected void ToggleShortMenu(bool shortMenuActive)
+    {
+        _shortMenuActive = shortMenuActive;
+    }
+}
