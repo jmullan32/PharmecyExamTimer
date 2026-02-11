@@ -1,0 +1,75 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        @if (!ShortMenuActive) //only display label if !ShortMenuActive
+        {
+            <a class="navbar-brand" href="">Queen's PET</a>
+        }
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="oi oi-home" aria-hidden="true"> </span>
+                @if (!ShortMenuActive) //only display label if !ShortMenuActive
+                {
+                    <label>Home</label>
+                }
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="oi oi-timer" aria-hidden="true"> </span> @* this is what adds the icon to the item *@
+                @if (!ShortMenuActive) //only display label if !ShortMenuActive
+                {
+                    <label>View Timer Profiles</label>
+                }
+
+            </NavLink>
+        </div>
+    </nav>
+</div>
+
+@* controls apearance of bottom-row in css, makes it and arrow that swaps directions on toggle *@
+<div class="bottom-row">
+    <div class="short-menu-arrow">
+        @if (!@ShortMenuActive)
+        {
+            <span class="oi oi-arrow-left" style="color: white;" @onclick="ToggleShortMenu"></span>
+        }
+        else
+        {
+            <span class="oi oi-arrow-right" style="color: white;" @onclick="ToggleShortMenu"></span>
+        }
+    </div>
+</div>
+
+@code {
+    //bool controlling wherther the shoterned menu is active and icon labels are visible
+    private bool ShortMenuActive { get; set; } = false;
+
+    //EventCallback for sending bool to MainLayout
+    [Parameter]
+    public EventCallback<bool> ShowShortMenu { get; set; }
+
+
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+    ///Method to toggle IconMenuActive bool and send bool via EventCallback to MainLayout
+    private async Task ToggleShortMenu()
+    {
+        ShortMenuActive = !ShortMenuActive;
+        await ShowShortMenu.InvokeAsync(ShortMenuActive);
+    }
+}
